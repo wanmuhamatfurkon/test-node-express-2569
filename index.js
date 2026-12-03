@@ -22,7 +22,7 @@ app.get("/", (req, res) => {
 
 
 mongoose
-  .connect(process.env.MONGO_URI)
+  .connect("mongodb+srv://s68319010008_db_user:xyECf3yiHXcoQcG4@furkon.j7p6r0x.mongodb.net/Node-API?retryWrites=true&w=majority")
   .then(() => {
     console.log("Connected to database!");
     app.listen(3000, () => {
