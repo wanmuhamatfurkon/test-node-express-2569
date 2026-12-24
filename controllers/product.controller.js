@@ -1,5 +1,28 @@
 const Product = require("../models/product.model");
 
+
+
+const getNameProduct = async (req, res) => {
+  try {
+    const { name } = req.params;
+    const product = await Product.find({ name: name });
+    res.status(200).json(product);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+const getPrice = async (req, res) => {
+  try {
+    const { price } = req.params;
+    const product = await Product.find({ price: Number(price) });
+    res.status(200).json(product);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+
 const getProducts = async (req, res) => {
   try {
     const products = await Product.find({});
@@ -65,6 +88,8 @@ module.exports = {
   getProducts,
   getProduct,
   createProduct,
+  getNameProduct,
+  getPrice,
   updateProduct,
   deleteProduct,
 };
